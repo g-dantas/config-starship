@@ -1,0 +1,89 @@
+add_newline = false
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$git_metrics\
+$fill\
+$golang\
+$php\
+$cmd_duration $jobs $time $battery\
+$line_break\
+$character"""
+
+[golang]
+symbol = " "
+
+[php]
+symbol = " "
+
+[fill]
+symbol = " "
+
+[directory]
+style = "bold purple"
+read_only = " "
+truncation_length = 4
+truncate_to_repo = false
+
+[character]
+success_symbol = "[➜](purple)"
+error_symbol = "[➜](red)"
+vicmd_symbol = "[➜](green)"
+
+[git_branch]
+symbol = " "
+format = "[$symbol$branch]($style) "
+style = "bold blue"
+
+[jobs]
+symbol = ""
+style = "bold red"
+number_threshold = 1
+format = "[$symbol]($style)"
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = "cyan"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "bright-black"
+
+[git_metrics]
+disabled = false
+
+[cmd_duration]
+format = "[$duration]($style)"
+style = "yellow"
+
+[time]
+disabled = false
+style = "bold white"
+format = "[$time]($style)"
+
+[battery]
+disabled = false
+full_symbol = '🔋 '
+charging_symbol = '⚡️ '
+discharging_symbol = '🔻 '
+format = '[$symbol$percentage]($style) '
+
+# 0% até 20% → vermelho
+[[battery.display]]
+threshold = 20
+style = "bold red"
+
+# 21% até 50% → amarelo
+[[battery.display]]
+threshold = 50
+style = "bold yellow"
+
+# 51% até 100% → verde
+[[battery.display]]
+threshold = 100
+style = "bold green"
